@@ -141,8 +141,11 @@ jobs:
           echo "released=$version" >> $GITHUB_OUTPUT
           echo "Version: ${version:-unknown}"
 
+      # The gem is already published, so a failure here must not stop the
+      # post-release PR from being created.
       - name: Wait for release to propagate
         if: inputs.dry_run != true
+        continue-on-error: true
         working-directory: ${{ inputs.working_directory }}
         run: gem exec rubygems-await pkg/*.gem
 
