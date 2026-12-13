@@ -71,7 +71,8 @@ jobs:
    - tags the release and publishes to RubyGems.org via Trusted Publishing
    - runs reissue's post-release version bump
 3. Reads the released version back out of the gem that was actually built
-4. Waits for the gem to appear in the RubyGems index
+4. Waits for the gem to appear in the RubyGems index, and carries on if that fails
+   because the gem is already published
 5. Detects whether reissue moved onto a new branch
 6. Commits anything reissue left behind (including the new checksum) if it did not
 7. Pushes the branch and opens a PR for the post-release version bump
